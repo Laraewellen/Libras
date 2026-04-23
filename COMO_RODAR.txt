@@ -1,0 +1,92 @@
+TRADUTOR LIBRAS — Passo a passo (Windows PowerShell)
+=====================================================
+
+
+1. INSTALAR PYTHON 3.11
+------------------------
+winget --version
+winget install Python.Python.3.11
+
+
+2. CRIAR E ATIVAR AMBIENTE VIRTUAL
+------------------------------------
+py -3.11 -m venv venv
+venv\Scripts\activate
+
+
+3. INSTALAR DEPENDÊNCIAS
+--------------------------
+pip install -r requirements.txt
+
+
+4. GRAVAR OS VÍDEOS
+---------------------
+Grave 3 videos curtos (2 a 5 segundos) para cada um dos 10 sinais.
+Cada video deve mostrar voce fazendo o gesto uma vez, de forma clara.
+
+Dicas:
+    - Use o celular ou a webcam do computador
+    - Fique em lugar bem iluminado
+    - Mantenha as maos visiveis na tela durante o gesto
+    - Repita o mesmo gesto nas 3 gravacoes de cada sinal
+
+Os 10 sinais do projeto:
+    ola, agua, casa, comer, nao, sim, ajuda, obrigado, bom, ruim
+
+Para aprender o gesto correto de cada sinal:
+    libras.ufsc.br   (dicionario oficial)
+    ou YouTube: busque "sinal [palavra] libras"
+
+
+5. ORGANIZAR OS VÍDEOS
+------------------------
+Dentro da pasta do projeto, crie a estrutura abaixo e
+coloque seus videos dentro de cada pasta:
+
+    data\
+      videos\
+        ola\
+          video1.mp4
+          video2.mp4
+          video3.mp4
+        agua\
+          video1.mp4
+          video2.mp4
+          video3.mp4
+        casa\
+          ...
+        (repetir para cada sinal)
+
+O nome da pasta deve ser exatamente igual ao nome do sinal.
+O nome do arquivo pode ser qualquer coisa, desde que seja
+.mp4, .avi ou .mov
+
+
+6. PROCESSAR OS VÍDEOS
+------------------------
+    python 1_processar_videos.py
+
+Le os videos, extrai os movimentos das maos com o MediaPipe
+e salva tudo em data\dataset.csv. Leva alguns minutos.
+
+
+7. TREINAR O MODELO
+---------------------
+    python 2_treinar_modelo.py
+
+Treina a rede neural e gera na pasta models:
+    modelo.keras        — modelo treinado
+    config.json         — configuracoes e threshold
+    historico.png       — grafico de acuracia por epoca
+    matriz_confusao.png — erros por sinal
+
+
+8. EXECUTAR O TRADUTOR EM TEMPO REAL
+--------------------------------------
+    python 3_app.py
+
+Controles durante o uso:
+    Q      — sair
+    L      — limpar historico
+    +      — aumentar exigencia de confianca
+    -      — diminuir exigencia de confianca
